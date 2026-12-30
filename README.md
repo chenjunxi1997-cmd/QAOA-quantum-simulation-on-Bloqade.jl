@@ -42,6 +42,8 @@ The three steps can also be run separately.
 | `python reproduce.py analysis` | Rebuilds the paired comparisons and policy tables under a fresh `build/analysis-*` directory. Checks 552 matched search trajectories, calibration results, the study tables and compact arrays. Requires NumPy and pandas. |
 | `python reproduce.py figures` | Writes six PDFs under `build/figures/` using NumPy and Matplotlib. Checks the phase identities and seven paired contrasts with 20,000 stratified bootstrap draws. |
 
+On Windows, use Git Bash with `python` in place of `python3`, and activate the environment with `source .venv/Scripts/activate`. The digests cover raw bytes, so `.gitattributes` turns off line-ending conversion. Clone again if your checkout predates that file.
+
 Run these commands with assertions enabled. Committed tables and figures remain unchanged. Tiny changes in PDF bytes can arise from fonts or library versions. For the numerical definitions, array ordering and units, see [the data guide](docs/STUDIES.md).
 
 ## Main comparison

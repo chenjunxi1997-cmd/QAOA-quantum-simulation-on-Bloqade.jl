@@ -19,6 +19,8 @@ python reproduce.py analysis
 python reproduce.py figures
 ~~~
 
+在 Windows 上请使用 Git Bash，以 `python` 代替 `python3`，并用 `source .venv/Scripts/activate` 激活环境。校验值按原始字节计算，`.gitattributes` 会关闭换行符转换。如果本地仓库是在加入该文件之前克隆的，请重新克隆。
+
 第一步核对文件、2,200 条脉冲和噪声数据。第二步从分阶段候选得分重建统计表、复核等预算搜索以及校准检验。第三步重新生成 6 幅矢量图并检查 20,000 次配对重抽样的结果。输出写到 build 目录，归档数据和参考图不会被改写。
 
 如需复核波形边界，按 README 中的 Julia 命令运行测试。主程序位于 src/bloqade，独立传播器和更正工具位于 src/correction。旧笔记本保留了命令示例，已移除历史输出和本机路径。历史复核程序需要早期检查点，常规复现流程不需要这些文件。
