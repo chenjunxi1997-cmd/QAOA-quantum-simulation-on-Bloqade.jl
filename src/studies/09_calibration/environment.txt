@@ -1,0 +1,4 @@
+Python 3.12.16
+g++ (Debian 14.2.0-19) 14.2.0
+NumPy 2.3.5 SciPy 1.17.0 pandas 2.2.3 PyMuPDF 1.26.6
+Linux x86_64, single process, OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1.

@@ -1,0 +1,11 @@
+/build/
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+*.jls
+*.log
+.DS_Store
+/.venv/
+/Local-Q3_QAOA_GSM_CSM/
+/out_quantum_fix_v1/
