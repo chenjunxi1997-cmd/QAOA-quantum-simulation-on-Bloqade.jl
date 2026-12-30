@@ -1,10 +1,14 @@
 # Weighted MaxCut on three-dimensional Rydberg arrays
 
+**[Main Julia source · r3g_sge_integrated.jl](src/bloqade/r3g_sge_integrated.jl)** · [Source index](src/README.md) · [Contributing](CONTRIBUTING.md) · [Open a pull request](https://github.com/chenjunxi1997-cmd/QAOA-quantum-simulation-on-Bloqade.jl/compare)
+
 This repository contains the corrected Bloqade.jl implementation, simulation data and analysis for weighted MaxCut on three-dimensional Rydberg arrays. The current study asks how much cut weight is lost when a wait optimized for one drive phase is reused after reversing the last four mixers. All results are **classical simulations**.
 
 **Correction notice.** The previous implementation could evaluate a pulse on the wrong side of a floating-point boundary. Use the corrected pulse tables below for the original optimization experiments. The earlier console logs and saved notebook outputs have been retired. See [what changed and why](docs/CORRECTION.md).
 
-中文读者可从[复现指南与数据说明](docs/GUIDE_zh.md)开始。原始论文的更正数据和最新脉冲复用结果采用不同的归一化方式。
+[Julia 主程序](src/bloqade/r3g_sge_integrated.jl) · [中文复现指南](docs/GUIDE_zh.md) · [如何提交代码修改](CONTRIBUTING.md#中文指南)
+
+原始论文的更正数据和最新脉冲复用结果采用不同的归一化方式。
 
 ## Start here
 
@@ -14,7 +18,7 @@ This repository contains the corrected Bloqade.jl implementation, simulation dat
 | Reproduce the pulse-reuse analysis | [Analysis](src/analysis/) · [Plotting](src/plotting/) · [Compact arrays](data/pulse_reuse/) |
 | Check the corrected original study | [2,200 pulse records](data/01_corrected/pulses.csv) · [Depth curves](data/01_corrected/depth.csv) · [Complete numerical tables](data/01_corrected/results.zip) |
 | Inspect position, pulse and noise inputs | [20 weighted layouts](data/inputs/) · [Individual noise trajectories](data/noise/) |
-| Run or inspect the solvers | [Julia and Bloqade](src/bloqade/) · [Correction and independent propagation](src/correction/) · [Julia environment](ChenQAOA/) |
+| Run or inspect the solvers | [Julia and Bloqade](src/bloqade/r3g_sge_integrated.jl) · [Correction and independent propagation](src/correction/) · [Julia environment](ChenQAOA/) |
 | Find earlier experiments | [Study index](docs/STUDIES.md) · [Data by study](data/) · [Code by study](src/studies/) · [File-level inventory](docs/file_index.csv) |
 
 ## Reproduce the current analysis
