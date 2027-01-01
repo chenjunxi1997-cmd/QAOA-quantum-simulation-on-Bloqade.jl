@@ -1,6 +1,6 @@
 from reuse import *
 def write(name,rows):
-    Path('tables/'+name+'.tex').write_text('\n'.join(' & '.join(str(x) for x in row)+r'\\' for row in rows)+'\n')
+    Path('tables/'+name+'.tex').write_text('\n'.join(' & '.join(str(x) for x in row)+r'\\' for row in rows)+'\n',newline='\n')
 g=pd.read_csv('tables/reuse.csv')
 rows=[]
 for k,r in g.groupby('k'):

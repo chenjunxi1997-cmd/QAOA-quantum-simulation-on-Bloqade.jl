@@ -67,9 +67,9 @@ def unpack(d,target):
         (target/'archives/Stage10_source.zip').write_bytes(create_archive(10,
             {'archive/Stage9_reproducibility.zip':create_archive(9)}))
         (target/'archives/Stage11_source.zip').write_bytes(create_archive(11))
-    sums=''.join(sha(f.read_bytes())+'  '+str(f.relative_to(target))+'\n'
+    sums=''.join(sha(f.read_bytes())+'  '+f.relative_to(target).as_posix()+'\n'
                  for f in sorted(target.rglob('*')) if f.is_file())
-    (target/'SHA256SUMS').write_text(sums)
+    (target/'SHA256SUMS').write_text(sums,newline='\n')
     print('Unpacked',d.name,'to',target)
 
 def verify():
@@ -95,6 +95,9 @@ def verify():
     with tempfile.TemporaryDirectory() as tmp:
         target=Path(tmp)/'out_quantum_fix_v1'
         unpack(study(1),target)
+        # sha256sum -c must accept the manifest on every platform.
+        manifest=(target/'SHA256SUMS').read_bytes()
+        assert b'\r' not in manifest and b'\\' not in manifest
         sys.path.insert(0,str(SRC/'correction'))
         import package_results
         package_results.D=target

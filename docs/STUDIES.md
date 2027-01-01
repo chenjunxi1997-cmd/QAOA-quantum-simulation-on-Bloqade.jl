@@ -38,6 +38,23 @@ python reproduce.py unpack 16_25_partial_calibration
 
 For the calibration study the original quick workflow is available in the unpacked folder as `bash replay.sh quick` with that study's Python dependencies. Use a fresh directory for each replay. A full numerical run is much more expensive and may require GNU utilities, Bash, Linux x86-64, a recent C++17 compiler and machine-specific vector instructions. CPU runtimes are provenance measurements on the original machine. They are not portable benchmarks. For earlier studies, study scripts preserve their original relative directory conventions and may need outputs from prior stages. Historical presentation and internal review files were removed from the executable replay scripts. The root analysis is the supported entry point for the current numerical claims.
 
+## Pulse labels in 01_corrected
+
+The label column of [pulses.csv](../data/01_corrected/pulses.csv) determines the preparation and mixer. The other settings columns do not: free and plus share the same method, epsilon and sign.
+
+| Label | Preparation and mixer | epsilon | sign | Repetitions | Depths | Gamma bound (µs) |
+| --- | --- | ---: | ---: | ---: | --- | --- |
+| cold | Uniform, p = 1/2 | 0 | +1 | 1 | 1–20 | 1 |
+| free | Uniform, p = 1/2 | 0 | +1 | 1 | 1–10 | 3π |
+| warm | GNN probabilities | 0.2 | −1 | 3 | 1–10 | 3π |
+| e1 | GNN probabilities | 0.1 | −1 | 1 | 1–10 | 3π |
+| e3 | GNN probabilities | 0.3 | −1 | 1 | 1–10 | 3π |
+| zero | GNN probabilities | 0 | −1 | 1 | 1–10 | 3π |
+| plus | GNN probabilities | 0 | +1 | 1 | 1–10 | 3π |
+| plus02 | GNN probabilities | 0.2 | +1 | 1 | 1–10 | 3π |
+
+The GNN probabilities are the PGNN rows of the [instance file](../data/inputs/instances_n12_inst20_16efd892.txt), clipped to [epsilon, 1 − epsilon]. The sign multiplies the detuning Ω(2p − 1) added during each mixer. It has no effect for uniform probabilities. The settings are defined in [refit.jl](../src/correction/refit.jl).
+
 ## Current array axes
 
 In data/pulse_reuse/observations.npz, truth and predict have shape (50, 8, 8, 8). The axes are layout, displacement field, condition and wait. Reshape each into (50, 8, 2, 2, 2, 8) in NumPy C order to separate the condition into spacing u, clock α and sign s. Signs are ordered positive then negative. The first wait is x = m/4 µs for one-based m from 1 to 8. The short sector ends at m = 4. In the fixed-time comparison α = 1. Outer gaps vanish at u = 0 and all three gaps are equal at u = 1. The graphs span five families within each size. The paired resampling seed for the retrospective comparison is 260031.
